@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full bg-[#F7F3EC]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>French with Cedric - Les Français dorment de moins en moins</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#1B3A5C',
+                            orange: '#D85A30',
+                            sage: '#8C9A8B',
+                            cream: '#F7F3EC',
+                            darknavy: '#102338'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-shadow {
+            box-shadow: 0 10px 25px -5px rgba(27, 58, 92, 0.08), 0 8px 10px -6px rgba(27, 58, 92, 0.05);
+        }
+        .tab-active {
+            border-bottom: 3px solid #D85A30;
+            color: #D85A30;
+            font-weight: 700;
+            background-color: rgba(216, 90, 48, 0.05);
+        }
+        .subtab-active {
+            background-color: #1B3A5C !important;
+            color: #ffffff !important;
+            font-weight: 700;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+    </style>
+</head>
+<body class="h-full font-sans text-[#102338] bg-[#F7F3EC] flex flex-col justify-between min-h-screen">
+
+    <div>
+        <!-- TOP HEADER -->
+        <header class="bg-[#1B3A5C] text-white shadow-lg sticky top-0 z-50">
+            <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <h1 class="text-xl md:text-2xl font-extrabold tracking-tight">French with Cedric</h1>
+                            <span class="bg-[#D85A30] text-white text-xs font-bold px-2.5 py-1 rounded-md shadow-sm border border-white/20">B2</span>
+                        </div>
+                        <p class="text-xs md:text-sm text-[#8C9A8B] font-medium mt-0.5">Je comprends une vidéo : Les Français dorment de moins en moins</p>
+                    </div>
+                </div>
+
+                <!-- SCORE DISPLAY -->
+                <div class="flex items-center gap-3 bg-[#102338] px-4 py-2 rounded-xl border border-[#8C9A8B]/30 shadow-inner">
+                    <i class="fa-solid fa-trophy text-amber-400 text-xl"></i>
+                    <div>
+                        <span class="text-xs uppercase font-bold text-[#8C9A8B] block leading-none">Score Global</span>
+                        <span id="global-score" class="text-xl font-extrabold text-white">0 pts</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NAVIGATION TABS -->
+            <nav class="bg-[#102338] border-t border-[#8C9A8B]/20">
+                <div class="max-w-6xl mx-auto px-2 flex overflow-x-auto text-sm md:text-base font-semibold scrollbar-none">
+                    <button onclick="switchTab('tab-video')" id="btn-tab-video" class="tab-btn tab-active px-5 py-3 text-slate-300 hover:text-white transition flex items-center gap-2 whitespace-nowrap">
+                        <i class="fa-solid fa-play-circle"></i> 1. Vidéo
+                    </button>
+                    <button onclick="switchTab('tab-quiz')" id="btn-tab-quiz" class="tab-btn px-5 py-3 text-slate-300 hover:text-white transition flex items-center gap-2 whitespace-nowrap">
+                        <i class="fa-solid fa-clipboard-question"></i> 2. Compréhension
+                    </button>
+                    <button onclick="switchTab('tab-games')" id="btn-tab-games" class="tab-btn px-5 py-3 text-slate-300 hover:text-white transition flex items-center gap-2 whitespace-nowrap">
+                        <i class="fa-solid fa-gamepad"></i> 3. Jeux & Vocabulaire
+                    </button>
+                    <button onclick="switchTab('tab-debate')" id="btn-tab-debate" class="tab-btn px-5 py-3 text-slate-300 hover:text-white transition flex items-center gap-2 whitespace-nowrap">
+                        <i class="fa-solid fa-comments"></i> 4. Aller plus loin
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- MAIN CONTENT CONTAINER -->
+        <main class="max-w-5xl mx-auto px-4 py-8">
+
+            <!-- TAB 1: VIDEO -->
+            <section id="tab-video" class="tab-content block">
+                <div class="bg-white rounded-2xl p-6 md:p-8 custom-shadow border border-[#8C9A8B]/20">
+                    <div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-4 border-gray-100">
+                        <div>
+                            <h2 class="text-2xl font-bold text-[#1B3A5C] flex items-center gap-2">
+                                <i class="fa-solid fa-film text-[#D85A30]"></i> Visionnage du reportage
+                            </h2>
+                            <p class="text-sm text-gray-600 mt-1">Regardez attentivement la vidéo ci-dessous avant d'aborder les activités de compréhension et de vocabulaire.</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 self-start md:self-auto">
+                            <i class="fa-regular fa-clock"></i> Extrait : 0:00 - 3:02
+                        </span>
+                    </div>
+
+                    <!-- VIDEO CONTAINER -->
+                    <div class="relative w-full aspect-video rounded-xl overflow-hidden shadow-md bg-black mb-6">
+                        <iframe 
+                            class="w-full h-full border-0" 
+                            src="https://www.youtube.com/embed/nygvddoHNIk?end=182&rel=0" 
+                            title="Les Français dorment de moins en moins" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <!-- FOOTER ACTIONS & NOTES -->
+                    <div class="bg-[#F7F3EC] p-4 rounded-xl border border-[#8C9A8B]/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="text-sm text-[#102338]">
+                            <p class="font-semibold"><i class="fa-solid fa-circle-info text-[#1B3A5C] mr-1"></i> Note importante :</p>
+                            <p class="text-gray-600">Le lecteur est configuré pour s'arrêter à 03:02 pour correspondre parfaitement à cet exercice.</p>
+                        </div>
+                        <a href="https://youtu.be/nygvddoHNIk?si=s9O3sIsQA-Bm3eE1" target="_blank" rel="noopener noreferrer" 
+                           class="inline-flex items-center gap-2 bg-[#D85A30] hover:bg-[#b84824] text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow transition transform hover:-translate-y-0.5 text-center whitespace-nowrap">
+                            <i class="fa-brands fa-youtube text-lg"></i> Ouvrir la vidéo directement sur YouTube
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: COMPREHENSION QUIZ -->
+            <section id="tab-quiz" class="tab-content hidden">
+                <div class="bg-white rounded-2xl p-6 md:p-8 custom-shadow border border-[#8C9A8B]/20">
+                    <div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-2 border-b pb-4 border-gray-100">
+                        <div>
+                            <h2 class="text-2xl font-bold text-[#1B3A5C] flex items-center gap-2">
+                                <i class="fa-solid fa-list-check text-[#D85A30]"></i> Questionnaire de compréhension
+                            </h2>
+                            <p class="text-sm text-gray-600 mt-1">15 questions pour tester votre compréhension globale du reportage.</p>
+                        </div>
+                    </div>
+
+                    <!-- QUIZ PROGRESS BAR -->
+                    <div class="mb-6 bg-gray-100 rounded-full h-2.5 overflow-hidden">
+                        <div id="quiz-progress-bar" class="bg-[#D85A30] h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+
+                    <!-- QUESTIONS CONTAINER -->
+                    <div id="quiz-container" class="space-y-6">
+                        <!-- Questions injected by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: GAMES & VOCABULARY WITH SUB-TABS -->
+            <section id="tab-games" class="tab-content hidden">
+                <!-- GAMIFICATION PROGRESS BAR HEADER -->
+                <div class="bg-white rounded-2xl p-6 mb-6 custom-shadow border border-[#8C9A8B]/20">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-3">
+                        <div>
+                            <h2 class="text-2xl font-bold text-[#1B3A5C] flex items-center gap-2">
+                                <i class="fa-solid fa-gamepad text-[#D85A30]"></i> Jeux de vocabulaire & Glossaire
+                            </h2>
+                            <p class="text-sm text-gray-600">Sélectionnez une épreuve ci-dessous pour vous entraîner !</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs font-bold text-[#8C9A8B] uppercase tracking-wider block">Progression des jeux</span>
+                            <span id="games-progress-text" class="text-lg font-extrabold text-[#D85A30]">0 / 3 complétés</span>
+                        </div>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+                        <div id="games-overall-progress" class="bg-emerald-500 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+
+                    <!-- SUB-TABS NAVIGATION -->
+                    <div class="flex flex-wrap gap-2 mt-6 border-t pt-4 border-gray-100">
+                        <button onclick="switchSubTab('subtab-game1')" id="btn-subtab-game1" class="subtab-btn subtab-active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#F7F3EC] text-[#102338] hover:bg-[#1B3A5C] hover:text-white transition flex items-center gap-2">
+                            <i class="fa-solid fa-link"></i> Jeu 1 : Association
+                        </button>
+                        <button onclick="switchSubTab('subtab-game2')" id="btn-subtab-game2" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#F7F3EC] text-[#102338] hover:bg-[#1B3A5C] hover:text-white transition flex items-center gap-2">
+                            <i class="fa-solid fa-pen-to-square"></i> Jeu 2 : Mots à placer
+                        </button>
+                        <button onclick="switchSubTab('subtab-game3')" id="btn-subtab-game3" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#F7F3EC] text-[#102338] hover:bg-[#1B3A5C] hover:text-white transition flex items-center gap-2">
+                            <i class="fa-solid fa-circle-question"></i> Jeu 3 : Vrai / Faux
+                        </button>
+                        <button onclick="switchSubTab('subtab-glossary')" id="btn-subtab-glossary" class="subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#F7F3EC] text-[#102338] hover:bg-[#1B3A5C] hover:text-white transition flex items-center gap-2">
+                            <i class="fa-solid fa-book-bookmark"></i> Glossaire & Rang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SUB-TAB 1: MATCHING GAME -->
+                <div id="subtab-game1" class="subtab-content block bg-white rounded-2xl p-6 md:p-8 custom-shadow border border-[#8C9A8B]/20">
+                    <div class="border-b pb-4 mb-6">
+                        <span class="bg-[#1B3A5C] text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Épreuve 1</span>
+                        <h3 class="text-xl font-bold text-[#102338] mt-2">Association : Mots et Définitions</h3>
+                        <p class="text-sm text-gray-600">Cliquez sur un mot dans la colonne de gauche, puis sur sa définition correspondante dans la colonne de droite.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="matching-game-container">
+                        <!-- Left Column: Terms -->
+                        <div class="space-y-3" id="matching-words">
+                            <!-- Injected by JS -->
+                        </div>
+                        <!-- Right Column: Definitions -->
+                        <div class="space-y-3" id="matching-defs">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                    <div id="matching-feedback" class="mt-4 p-3 rounded-xl text-center font-bold text-sm hidden"></div>
+                </div>
+
+                <!-- SUB-TAB 2: SENTENCE COMPLETION -->
+                <div id="subtab-game2" class="subtab-content hidden bg-white rounded-2xl p-6 md:p-8 custom-shadow border border-[#8C9A8B]/20">
+                    <div class="border-b pb-4 mb-6">
+                        <span class="bg-[#1B3A5C] text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Épreuve 2</span>
+                        <h3 class="text-xl font-bold text-[#102338] mt-2">Complétez les phrases du reportage</h3>
+                        <p class="text-sm text-gray-600">Choisissez le verbe ou la locution verbale approprié(e) pour chaque contexte.</p>
+                    </div>
+
+                    <div id="fill-game-container" class="space-y-5">
+                        <!-- Injected by JS -->
+                    </div>
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="checkFillGame()" class="bg-[#D85A30] hover:bg-[#b84824] text-white font-bold px-6 py-2.5 rounded-xl shadow transition">
+                            Valider mes réponses
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SUB-TAB 3: TRUE OR FALSE -->
+                <div id="subtab-game3" class="subtab-content hidden bg-white rounded-2xl p-6 md:p-8 custom-shadow border border-[#8C9A8B]/20">
+                    <div class="border-b pb-4 mb-6">
+                        <span class="bg-[#1B3A5C] text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Épreuve 3</span>
+                        <h3 class="text-xl font-bold text-[#102338] mt-2">Vrai ou Faux : Subtilités du lexique</h3>
+                        <p class="text-sm text-gray-600">Vérifiez la compréhension précise de ces expressions abordées dans la vidéo.</p>
+                    </div>
+
+                    <div id="tf-game-container" class="space-y-6">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+
+                <!-- SUB-TAB 4: GLOSSARY & LEADERBOARD -->
+                <div id="subtab-glossary" class="subtab-content hidden space-y-8">
+                    <!-- LEADERBOARD & SUBMISSION FORM -->
+                    <div id="leaderboard-section" class="bg-gradient-to-br from-[#1B3A5C] to-[#102338] rounded-2xl p-6 md:p-8 text-white custom-shadow">
+                        <div class="text-center max-w-xl mx-auto">
+                            <div class="inline-flex items-center justify-center w-16 h-16 bg-[#D85A30] rounded-full mb-4 shadow-lg">
+                                <i class="fa-solid fa-award text-3xl text-white"></i>
+                            </div>
+                            <h3 class="text-2xl font-extrabold mb-2">Classement des apprenants</h3>
+                            <p class="text-gray-300 text-sm mb-6">Enregistrez votre prénom pour inscrire votre score au tableau d'honneur !</p>
+
+                            <form id="score-form" onsubmit="saveUserScore(event)" class="flex flex-col sm:flex-row gap-3 justify-center mb-6">
+                                <input type="text" id="player-name" placeholder="Entre ton prénom..." required 
+                                       class="px-4 py-3 rounded-xl text-[#102338] font-medium focus:outline-none focus:ring-2 focus:ring-[#D85A30] w-full sm:w-64">
+                                <button type="submit" class="bg-[#D85A30] hover:bg-[#b84824] text-white font-bold px-6 py-3 rounded-xl shadow transition flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-paper-plane"></i> Enregistrer
+                                </button>
+                            </form>
+
+                            <!-- LEADERBOARD TABLE -->
+                            <div class="bg-white/10 rounded-xl p-4 backdrop-blur-sm border border-white/10 text-left">
+                                <h4 class="font-bold text-sm uppercase text-[#8C9A8B] mb-3 border-b border-white/10 pb-2 flex items-center justify-between">
+                                    <span><i class="fa-solid fa-ranking-star mr-2 text-amber-400"></i> Tableau d'honneur</span>
+                                    <span class="text-xs text-gray-400">Top Scores</span>
+                                </h4>
+                                <ul id="leaderboard-list" class="space-y-2 text-sm">
+                                    <li class="text-center text-gray-400 py-2">Aucun score enregistré pour l'instant.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LEXICON GLOSSARY WITH AUDIO PRONUNCIATION -->
+                    <div class="bg-white rounded-2xl p-6 md:p-8 custom-shadow border border-[#8C9A8B]/20">
+                        <div class="border-b pb-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-2xl font-bold text-[#1B3A5C] flex items-center gap-2">
+                                    <i class="fa-solid fa-book-bookmark text-[#D85A30]"></i> Glossaire interactif
+                                </h3>
+                                <p class="text-sm text-gray-600 mt-1">Écoutez la prononciation et révisez le vocabulaire par ordre alphabétique.</p>
+                            </div>
+                            <span class="text-xs bg-[#F7F3EC] text-[#1B3A5C] font-semibold px-3 py-1.5 rounded-lg border border-[#8C9A8B]/30 self-start">
+                                Lexique clé du cours
+                            </span>
+                        </div>
+
+                        <div id="glossary-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: DEBATE & REFLECTION -->
+            <section id="tab-debate" class="tab-content hidden">
+                <div class="bg-white rounded-2xl p-6 md:p-8 custom-shadow border border-[#8C9A8B]/20">
+                    <!-- HEADER DEBATE -->
+                    <div class="bg-[#1B3A5C] text-white p-6 rounded-xl mb-8 shadow-sm">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="bg-[#D85A30] p-2 rounded-lg text-white">
+                                <i class="fa-solid fa-comments text-xl"></i>
+                            </div>
+                            <h2 class="text-2xl font-bold">Activité d'expression & réflexion</h2>
+                        </div>
+                        <p class="text-slate-200 text-sm md:text-base mt-2 font-medium leading-relaxed">
+                            Réponds aux questions dans les commentaires pour nous partager ton expérience !
+                        </p>
+                    </div>
+
+                    <!-- QUESTIONS LIST -->
+                    <div class="space-y-4">
+                        <!-- Question 1 -->
+                        <div class="p-5 rounded-xl border border-[#8C9A8B]/30 bg-[#F7F3EC] hover:border-[#D85A30] transition flex gap-4 items-start">
+                            <span class="flex-shrink-0 w-8 h-8 bg-[#1B3A5C] text-white rounded-full flex items-center justify-center font-bold text-sm">1</span>
+                            <p class="text-[#102338] font-semibold text-base leading-relaxed pt-1">
+                                Et toi, comment te positionnes-tu par rapport à la réalité des Français ?
+                            </p>
+                        </div>
+
+                        <!-- Question 2 -->
+                        <div class="p-5 rounded-xl border border-[#8C9A8B]/30 bg-[#F7F3EC] hover:border-[#D85A30] transition flex gap-4 items-start">
+                            <span class="flex-shrink-0 w-8 h-8 bg-[#1B3A5C] text-white rounded-full flex items-center justify-center font-bold text-sm">2</span>
+                            <p class="text-[#102338] font-semibold text-base leading-relaxed pt-1">
+                                Dans ton pays, est-ce aussi un problème de société ? Explique.
+                            </p>
+                        </div>
+
+                        <!-- Question 3 -->
+                        <div class="p-5 rounded-xl border border-[#8C9A8B]/30 bg-[#F7F3EC] hover:border-[#D85A30] transition flex gap-4 items-start">
+                            <span class="flex-shrink-0 w-8 h-8 bg-[#1B3A5C] text-white rounded-full flex items-center justify-center font-bold text-sm">3</span>
+                            <p class="text-[#102338] font-semibold text-base leading-relaxed pt-1">
+                                Que conseilleriez-vous à une personne dormant peu ? Pour quelle(s) raison(s) ?
+                            </p>
+                        </div>
+
+                        <!-- Question 4 -->
+                        <div class="p-5 rounded-xl border border-[#8C9A8B]/30 bg-[#F7F3EC] hover:border-[#D85A30] transition flex gap-4 items-start">
+                            <span class="flex-shrink-0 w-8 h-8 bg-[#1B3A5C] text-white rounded-full flex items-center justify-center font-bold text-sm">4</span>
+                            <p class="text-[#102338] font-semibold text-base leading-relaxed pt-1">
+                                Pour une personne insomniaque, faudrait-il mettre un plan d'action en place ? Développe ton idée.
+                            </p>
+                        </div>
+
+                        <!-- Question 5 -->
+                        <div class="p-5 rounded-xl border border-[#8C9A8B]/30 bg-[#F7F3EC] hover:border-[#D85A30] transition flex gap-4 items-start">
+                            <span class="flex-shrink-0 w-8 h-8 bg-[#1B3A5C] text-white rounded-full flex items-center justify-center font-bold text-sm">5</span>
+                            <p class="text-[#102338] font-semibold text-base leading-relaxed pt-1">
+                                La journaliste parle de la solution de faire chambre à part. Quels avantages et inconvénients identifies-tu ?
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- REFLECTION PROMPT BANNER -->
+                    <div class="mt-8 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 flex items-center gap-3">
+                        <i class="fa-solid fa-lightbulb text-2xl text-amber-600 flex-shrink-0"></i>
+                        <p class="text-xs md:text-sm font-medium">
+                            Prenez le temps de préparer vos arguments à l'écrit ou à l'oral avant votre cours de français.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#102338] text-white py-6 border-t border-[#8C9A8B]/20 text-center text-sm">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
+            <p class="text-gray-400">French with Cédric &copy; Tous droits réservés.</p>
+            <p class="text-xs text-[#8C9A8B]">Conception pédagogique FLE - Niveau B2</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Global State Variables
+        let globalScore = 0;
+        let completedGames = { game1: false, game2: false, game3: false };
+
+        // 1. UPDATED QUESTION BANK (15 Questions matching provided video)
+        const QUESTION_BANK = [
+            {
+                id: 1,
+                question: "En 2017, pour la première fois en semaine, le temps de sommeil moyen des Français est passé :",
+                options: [
+                    "En dessous de la barre des 8 heures par nuit",
+                    "En dessous du seuil symbole des 7 heures par nuit (à 6h42)",
+                    "En dessous de 6 heures par nuit",
+                    "À exactement 5 heures et 30 minutes par nuit"
+                ],
+                correct: 1,
+                explanation: "Yves Calvi introduit la séquence : « À 8h41 sur RTL, la revue de presse d'Amandine Bégot, et puis d'abord les Français qui dorment de moins en moins »."
+            },
+            {
+                id: 2,
+                question: "Combien de temps de sommeil les Français ont-ils perdu en moyenne au cours des 50 dernières années (depuis 1970) ?",
+                options: [
+                    "30 minutes",
+                    "45 minutes",
+                    "1 heure et 30 minutes",
+                    "2 heures et 15 minutes"
+                ],
+                correct: 2,
+                explanation: "« On était à 8h12 en 1970. Ça veut dire qu'en 50 ans, on a perdu 1h30 de sommeil, c'est considérable. »"
+            },
+            {
+                id: 3,
+                question: "Selon l'enquête de Santé publique France relayée par le journal Le Monde, quelle catégorie de population est la plus touchée par la réduction du temps de sommeil ?",
+                options: [
+                    "Les adolescents et étudiants",
+                    "Les hommes d'âge mûr",
+                    "Les femmes",
+                    "Les personnes âgées à la retraite"
+                ],
+                correct: 2,
+                explanation: "« [...] notre journal qui relève que les femmes sont plus concernées »."
+            },
+            {
+                id: 4,
+                question: "Quelle proportion de la population française affirme être aujourd'hui en « dette de sommeil » ?",
+                options: [
+                    "Un quart (25 %)",
+                    "Un tiers (33 %)",
+                    "La moitié (50 %)",
+                    "Les trois quarts (75 %)"
+                ],
+                correct: 1,
+                explanation: "« Un tiers des Français s'estime aujourd'hui en dette de sommeil »."
+            },
+            {
+                id: 5,
+                question: "Parmi les éléments suivants, lequel N'EST PAS mentionné parmi les causes directes de cette baisse du sommeil ?",
+                options: [
+                    "L'usage prépondérant des écrans",
+                    "Le bruit et la pollution environnementale",
+                    "L'allongement des temps de trajet domicile-travail",
+                    "La consommation excessive de caféine au dîner"
+                ],
+                correct: 3,
+                explanation: "Sont cités explicitement : les écrans, le bruit, la pollution et les temps de trajet allongés. La caféine n'est pas mentionnée dans l'extrait."
+            },
+            {
+                id: 6,
+                question: "L'évolution des rythmes de travail explique aussi cette dette : combien de Français travaillent la nuit au moment du reportage, contre 3,3 millions en 1990 ?",
+                options: [
+                    "Près de 4 millions",
+                    "Près de 5 millions",
+                    "Près de 6,5 millions",
+                    "Plus de 8 millions"
+                ],
+                correct: 1,
+                explanation: "« Près de 5 millions de Français travaillent la nuit contre 3,3 millions en 1990 »."
+            },
+            {
+                id: 7,
+                question: "Comment la présidente de l'Institut National de Veille Sanitaire (InVS) qualifie-t-elle ce déficit de sommeil généralisé ?",
+                options: [
+                    "Une simple mauvaise habitude culturelle",
+                    "Une épidémie qui aggrave la plupart des maladies chroniques",
+                    "Une conséquence inévitable de la croissance économique",
+                    "Un problème mineur résolu par les médicaments"
+                ],
+                correct: 1,
+                explanation: "« La présidente de l'InVS [...] parle même du déficit de sommeil comme d'une épidémie qui aggrave la plupart des maladies chroniques »."
+            },
+            {
+                id: 8,
+                question: "Selon de nombreuses études médicales, dormir moins de 6 heures par nuit augmente considérablement les risques d'obésité, de diabète, d'hypertension et de cancer.",
+                options: [
+                    "Vrai",
+                    "Faux"
+                ],
+                correct: 0,
+                explanation: "« Dormir moins de 6h par nuit accentue considérablement les risques d'obésité, de diabète, d'hypertension mais aussi de cancer »."
+            },
+            {
+                id: 9,
+                question: "D'après une enquête publiée dans le magazine Society, quelle est la principale raison de gêne nocturne citée par 58 % des personnes dormant mal à deux ?",
+                options: [
+                    "Les ronflements intempestifs du conjoint",
+                    "Les mouvements de l'autre partenaire pendant la nuit",
+                    "L'utilisation de la lumière du téléphone au lit",
+                    "Les réveils nocturnes intempestifs pour aller aux toilettes"
+                ],
+                correct: 1,
+                explanation: "« 58 % se plaignent des mouvements de l'autre, 50 % des ronflements »."
+            },
+            {
+                id: 10,
+                question: "Joëlle Adrien, neurobiologiste et directrice de recherche à l'Inserm, indique qu'un dormeur moyen effectue combien de mouvements par nuit ?",
+                options: [
+                    "Environ 15 mouvements",
+                    "Environ 30 mouvements",
+                    "En moyenne 50 mouvements",
+                    "Plus de 100 mouvements"
+                ],
+                correct: 2,
+                explanation: "« Quand on dort, on fait en moyenne 50 mouvements par nuit »."
+            },
+            {
+                id: 11,
+                question: "Pourquoi le sommeil partagé dans un même lit provoque-t-il inévitablement des réveils, selon Joëlle Adrien ?",
+                options: [
+                    "Parce que la température corporelle des deux personnes est incompatible",
+                    "Parce que les deux dormeurs ne sont pas synchrones, les mouvements de l'un réveillant l'autre",
+                    "Parce que les cycles de rêve se télescopent",
+                    "Parce que les matelas modernes transmettent trop les vibrations"
+                ],
+                correct: 1,
+                explanation: "« Si on dort à deux, on n'est pas forcément synchro : les mouvements de l'un réveillent l'autre et vice versa, c'est inévitable. »"
+            },
+            {
+                id: 12,
+                question: "Quelle solution matérielle a déjà été adoptée par 45 % des Français pour pallier ce problème de place ?",
+                options: [
+                    "Acheter un lit superposé",
+                    "Adopter un lit plus grand (type « King Size » d'au moins 1m60 de large)",
+                    "Utiliser deux couettes séparées dans un même lit",
+                    "Remplacer le matelas tous les 3 ans"
+                ],
+                correct: 1,
+                explanation: "« 45 % des Français disent avoir adopté un lit plus grand, d'au moins 1m60 »."
+            },
+            {
+                id: 13,
+                question: "Quelle proportion de Français a franchi le pas de « faire chambre à part » et combien y songent ?",
+                options: [
+                    "3 % ont franchi le pas et 12 % y songent",
+                    "8 % ont fait ce choix et 8 % supplémentaires y réfléchissent",
+                    "15 % ont fait ce choix et 20 % y réfléchissent",
+                    "25 % ont fait ce choix et plus de 30 % y réfléchissent"
+                ],
+                correct: 1,
+                explanation: "« 8 % des Français ont fait ce choix [chambre à part] et 8 % seraient autant à y songer »."
+            },
+            {
+                id: 14,
+                question: "Que soutient le sociologue Jean-Claude Kaufmann (auteur de l'ouvrage Un lit pour deux) concernant le fait de faire chambre à part ?",
+                options: [
+                    "C'est le signe irréfutable de la fin imminente du couple",
+                    "C'est une mode éphémère importée des pays nordiques",
+                    "Ce n'est pas la mort du couple car le sommeil est une chose individuelle et personnelle",
+                    "C'est une pratique réservée uniquement aux personnes âgées"
+                ],
+                correct: 2,
+                explanation: "« Ce n'est pas la mort du couple [...] Jean-Claude Kaufmann explique qu'il faut mettre fin à l'idée qu'on s'aime mieux si on dort ensemble : le sommeil est quelque chose d'individuel, de personnel »."
+            },
+            {
+                id: 15,
+                question: "Selon les chiffres cités, quel est l'impact de la fatigue et du manque de sommeil sur la vie de couple en France ?",
+                options: [
+                    "40 % estiment que cela nuit à leur vie sexuelle et 39 % à leur vie de couple",
+                    "10 % constatent des disputes régulières au petit-déjeuner",
+                    "70 % déclarent que le manque de sommeil n'a aucun impact relationnel",
+                    "85 % pensent que la fatigue rapproche les conjoints"
+                ],
+                correct: 0,
+                explanation: "« 40 % des personnes en couple estiment que le manque de sommeil a un impact négatif sur leur vie sexuelle, 39 % sur leur vie de couple »."
+            }
+        ];
+
+        // 2. VOCABULARY GLOSSARY DATA (Alphabetical Order, First letter capitalized)
+        const GLOSSARY_DATA = [
+            { term: "Accentuer", def: "Rendre plus visible, plus intense ou plus fort.", ex: "L'usage des écrans vient accentuer la fatigue visuelle." },
+            { term: "Accroître", def: "Augmenter, rendre plus grand en quantité ou en valeur.", ex: "Cette habitude risque d'accroître le déficit de repos." },
+            { term: "Aggraver", def: "Rendre une situation plus grave, plus mauvaise ou plus difficile.", ex: "Le stress peut aggraver les troubles du sommeil." },
+            { term: "Être synchro(nisé)", def: "Se produire exactement au même moment ou au même rythme.", ex: "Ils sont parfaitement synchro pour leur heure de coucher." },
+            { term: "Faire chambre à part", def: "Dormir dans des chambres séparées au sein du même couple.", ex: "Certains couples choisissent de faire chambre à part pour mieux dormir." },
+            { term: "Le sommeil", def: "État naturel de repos de l'organisme pendant lequel la conscience est suspendue.", ex: "Un sommeil réparateur est nécessaire pour la santé." },
+            { term: "Mettre fin à quelque chose", def: "Stopper, terminer ou faire cesser une situation.", ex: "Il faut mettre fin à ces mauvaises habitudes nocturnes." },
+            { term: "Passer sous la barre de quelque chose", def: "Franchir un seuil vers le bas, tomber en dessous d'un niveau.", ex: "La durée de nuit est venue passer sous la barre des 7 heures." },
+            { term: "Préserver quelque chose", def: "Protéger quelque chose pour le maintenir en bon état.", ex: "Il faut préserver son sommeil des perturbations extérieures." },
+            { term: "Sa moitié", def: "Désignation affectueuse pour son/sa partenaire de vie.", ex: "Il aime lire aux côtés de sa moitié le soir." },
+            { term: "S'accorder", def: "Se donner ou se concéder du temps de repos.", ex: "Il est important de s'accorder une vraie pause le week-end." },
+            { term: "Songer", def: "Penser, réfléchir ou envisager une possibilité.", ex: "Elle commence à songer à éteindre son téléphone plus tôt." },
+            { term: "Un déficit de sommeil", def: "Manque d'heures de sommeil par rapport aux besoins de l'organisme.", ex: "Un déficit de sommeil prolongé nuit à la concentration." },
+            { term: "Un être aimé", def: "Un membre de la famille ou le/la partenaire que l'on aime profondément.", ex: "Retrouver un être aimé apporte du réconfort." },
+            { term: "Un impact (négatif / positif) sur quelque chose", def: "Effet ou conséquence d'une action sur un élément.", ex: "Le travail décalé a un impact négatif sur le rythme biologique." },
+            { term: "Un incident sur quelque chose", def: "Événement imprévu qui a des répercussions ou une influence.", ex: "Le manque de repos a un incident direct sur l'humeur." },
+            { term: "Un petit dormeur", def: "Personne qui n'a besoin que de peu d'heures de sommeil pour être en forme.", ex: "Mon frère est un petit dormeur : 5 heures lui suffisent." },
+            { term: "Un ronflement", def: "Bruit respiratoire sonore émis pendant le sommeil.", ex: "Les ronflements de son voisin l'empêchent de s'endormir." },
+            { term: "Une dette de sommeil", def: "Accumulation progressive d'heures de sommeil perdues.", ex: "Il essaie de rattraper sa dette de sommeil le week-end." }
+        ];
+
+        // 3. GAME 1 MATCHING DATA
+        const MATCHING_DATA = [
+            { id: 1, word: "Un ronflement", def: "Bruit respiratoire sonore produit pendant le sommeil." },
+            { id: 2, word: "Un déficit de sommeil", def: "État de manque d'heures de repos nécessaires à l'organisme." },
+            { id: 3, word: "Une dette de sommeil", def: "Accumulation du manque de sommeil sur plusieurs jours." },
+            { id: 4, word: "Un petit dormeur", def: "Personne qui a naturellement besoin de peu de sommeil." },
+            { id: 5, word: "Un être aimé", def: "Une personne chère à son cœur (partenaire, proche)." }
+        ];
+
+        // 4. GAME 2 FILL DATA
+        const FILL_DATA = [
+            { id: 1, text: "En semaine, la durée moyenne de sommeil vient de ____________ 7 heures.", answer: "passer sous la barre de", rawOptions: ["aggraver", "passer sous la barre de", "mettre fin à", "accroître"] },
+            { id: 2, text: "Le travail de nuit et le manque de repos peuvent ____________ les risques de maladies.", answer: "aggraver", rawOptions: ["aggraver", "accentuer", "accroître", "mettre fin à"] },
+            { id: 3, text: "La lumière bleue des téléphones vient ____________ le décalage de l'horloge biologique.", answer: "accentuer", rawOptions: ["accentuer", "passer sous la barre de", "accroître", "aggraver"] },
+            { id: 4, text: "Il est urgent d'adopter de bonnes habitudes pour ____________ ce déficit chronique.", answer: "mettre fin à", rawOptions: ["accroître", "mettre fin à", "aggraver", "accentuer"] },
+            { id: 5, text: "Travailler tard sans pause risque d'____________ la dette de sommeil accumulée.", answer: "accroître", rawOptions: ["passer sous la barre de", "accroître", "mettre fin à", "aggraver"] }
+        ];
+
+        // 5. GAME 3 TRUE/FALSE DATA
+        const TF_DATA = [
+            {
+                id: 1,
+                statement: "Si deux partenaires décident de « faire chambre à part », cela signifie obligatoirement qu'ils se séparent ou qu'ils sont en conflit.",
+                correct: false,
+                explanation: "FAUX — Dans le reportage, 'faire chambre à part' est évoqué comme une solution pratique pour mieux dormir sans déranger l'autre."
+            },
+            {
+                id: 2,
+                statement: "Deux personnes qui sont « synchro » partagent des horaires ou un rythme biologique parfaitement alignés.",
+                correct: true,
+                explanation: "VRAI — Être synchro (synchronisé) signifie agir ou fonctionner en même temps et au même rythme."
+            },
+            {
+                id: 3,
+                statement: "« Songer à changer ses habitudes » signifie qu'on a déjà accompli ce changement sans y réfléchir.",
+                correct: false,
+                explanation: "FAUX — 'Songer' signifie y penser, réfléchir ou envisager une possibilité, pas encore la réaliser."
+            }
+        ];
+
+        // INITIALIZATION ON PAGE LOAD
+        window.onload = function() {
+            initQuiz();
+            initMatchingGame();
+            initFillGame();
+            initTFGame();
+            renderGlossary();
+            loadLeaderboard();
+        };
+
+        // TAB SWITCHING FUNCTION
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('tab-active'));
+
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById('btn-' + tabId).classList.add('tab-active');
+        }
+
+        // SUB-TAB SWITCHING FUNCTION FOR TAB 3
+        function switchSubTab(subTabId) {
+            document.querySelectorAll('.subtab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.subtab-btn').forEach(btn => btn.classList.remove('subtab-active'));
+
+            document.getElementById(subTabId).classList.remove('hidden');
+            document.getElementById('btn-' + subTabId).classList.add('subtab-active');
+        }
+
+        // SCORE MANAGEMENT
+        function addScore(points) {
+            globalScore += points;
+            document.getElementById('global-score').textContent = globalScore + ' pts';
+        }
+
+        // QUIZ INITIALIZATION (Full 15 questions displayed)
+        let answeredQuestions = new Set();
+
+        function initQuiz() {
+            const quizContainer = document.getElementById('quiz-container');
+            quizContainer.innerHTML = '';
+            answeredQuestions.clear();
+            updateQuizProgressBar();
+
+            QUESTION_BANK.forEach((q, index) => {
+                const qCard = document.createElement('div');
+                qCard.className = "bg-[#F7F3EC] p-5 rounded-xl border border-[#8C9A8B]/30 transition hover:border-[#8C9A8B]";
+                
+                let optionsHTML = q.options.map((opt, optIdx) => `
+                    <button onclick="checkQuizAnswer(${index}, ${optIdx}, this)" 
+                            class="quiz-opt-btn text-left w-full p-3 rounded-lg bg-white border border-gray-200 hover:bg-slate-50 font-medium text-sm transition text-[#102338] flex items-center gap-3">
+                        <span class="w-6 h-6 rounded-full bg-[#1B3A5C]/10 text-[#1B3A5C] text-xs font-bold flex items-center justify-center flex-shrink-0">
+                            ${String.fromCharCode(65 + optIdx)}
+                        </span>
+                        <span>${opt}</span>
+                    </button>
+                `).join('');
+
+                qCard.innerHTML = `
+                    <div class="flex items-start gap-3 mb-3">
+                        <span class="bg-[#1B3A5C] text-white text-xs font-bold px-2.5 py-1 rounded-md flex-shrink-0">Q${index + 1}</span>
+                        <h4 class="font-bold text-[#102338] text-base leading-snug">${q.question}</h4>
+                    </div>
+                    <div class="space-y-2 mt-4" id="quiz-options-${index}">
+                        ${optionsHTML}
+                    </div>
+                    <div id="quiz-feedback-${index}" class="mt-4 p-3 rounded-lg text-sm hidden font-medium"></div>
+                `;
+                quizContainer.appendChild(qCard);
+            });
+        }
+
+        function checkQuizAnswer(qIndex, selectedOpt, btnEl) {
+            if (answeredQuestions.has(qIndex)) return;
+            answeredQuestions.add(qIndex);
+
+            const q = QUESTION_BANK[qIndex];
+            const optionsContainer = document.getElementById(`quiz-options-${qIndex}`);
+            const feedbackEl = document.getElementById(`quiz-feedback-${qIndex}`);
+            const buttons = optionsContainer.querySelectorAll('.quiz-opt-btn');
+
+            buttons.forEach(b => b.onclick = null);
+
+            if (selectedOpt === q.correct) {
+                btnEl.classList.remove('bg-white', 'border-gray-200');
+                btnEl.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+                feedbackEl.className = "mt-4 p-3 rounded-lg text-sm bg-emerald-50 text-emerald-800 border border-emerald-200 block";
+                feedbackEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i> <strong>Excellente réponse !</strong> (+10 pts)<br><span class="text-xs text-gray-600 mt-1 block">${q.explanation}</span>`;
+                addScore(10);
+            } else {
+                btnEl.classList.remove('bg-white', 'border-gray-200');
+                btnEl.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+                
+                buttons[q.correct].classList.remove('bg-white');
+                buttons[q.correct].classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+
+                feedbackEl.className = "mt-4 p-3 rounded-lg text-sm bg-rose-50 text-rose-800 border border-rose-200 block";
+                feedbackEl.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 mr-1.5"></i> <strong>Incorrect.</strong><br><span class="text-xs text-gray-600 mt-1 block">${q.explanation}</span>`;
+            }
+
+            updateQuizProgressBar();
+        }
+
+        function updateQuizProgressBar() {
+            const pct = (answeredQuestions.size / QUESTION_BANK.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = pct + '%';
+        }
+
+        // GAME 1: MATCHING GAME LOGIC
+        let selectedWordObj = null;
+        let matchedPairsCount = 0;
+
+        function initMatchingGame() {
+            const wordsContainer = document.getElementById('matching-words');
+            const defsContainer = document.getElementById('matching-defs');
+            wordsContainer.innerHTML = '';
+            defsContainer.innerHTML = '';
+            matchedPairsCount = 0;
+
+            let shuffledWords = [...MATCHING_DATA].sort(() => Math.random() - 0.5);
+            let shuffledDefs = [...MATCHING_DATA].sort(() => Math.random() - 0.5);
+
+            shuffledWords.forEach(item => {
+                const btn = document.createElement('button');
+                btn.id = `match-word-${item.id}`;
+                btn.className = "w-full p-3.5 rounded-xl bg-[#F7F3EC] border border-[#8C9A8B]/30 hover:border-[#D85A30] font-bold text-left text-sm text-[#102338] transition shadow-sm flex items-center justify-between";
+                btn.innerHTML = `<span>${item.word}</span> <i class="fa-solid fa-chevron-right text-xs text-gray-400"></i>`;
+                btn.onclick = () => selectMatchingWord(item, btn);
+                wordsContainer.appendChild(btn);
+            });
+
+            shuffledDefs.forEach(item => {
+                const btn = document.createElement('button');
+                btn.id = `match-def-${item.id}`;
+                btn.className = "w-full p-3.5 rounded-xl bg-white border border-gray-200 hover:border-[#D85A30] text-left text-sm text-gray-700 transition shadow-sm";
+                btn.textContent = item.def;
+                btn.onclick = () => selectMatchingDef(item, btn);
+                defsContainer.appendChild(btn);
+            });
+        }
+
+        function selectMatchingWord(item, btnEl) {
+            document.querySelectorAll('#matching-words button').forEach(b => b.classList.remove('ring-2', 'ring-[#D85A30]', 'bg-amber-50'));
+            selectedWordObj = item;
+            btnEl.classList.add('ring-2', 'ring-[#D85A30]', 'bg-amber-50');
+        }
+
+        function selectMatchingDef(item, btnEl) {
+            const feedback = document.getElementById('matching-feedback');
+            if (!selectedWordObj) {
+                feedback.className = "mt-4 p-3 rounded-xl text-center font-bold text-sm bg-amber-100 text-amber-800 block";
+                feedback.textContent = "Sélectionnez d'abord un mot dans la colonne de gauche !";
+                return;
+            }
+
+            const wordBtn = document.getElementById(`match-word-${selectedWordObj.id}`);
+
+            if (selectedWordObj.id === item.id) {
+                // Correct match
+                wordBtn.className = "w-full p-3.5 rounded-xl bg-emerald-100 border border-emerald-400 text-emerald-900 font-bold text-sm text-left flex items-center justify-between cursor-default opacity-75";
+                wordBtn.innerHTML = `<span>${selectedWordObj.word}</span> <i class="fa-solid fa-check text-emerald-600"></i>`;
+                wordBtn.onclick = null;
+
+                btnEl.className = "w-full p-3.5 rounded-xl bg-emerald-100 border border-emerald-400 text-emerald-900 text-sm text-left cursor-default opacity-75";
+                btnEl.onclick = null;
+
+                selectedWordObj = null;
+                matchedPairsCount++;
+                addScore(10);
+
+                feedback.className = "mt-4 p-3 rounded-xl text-center font-bold text-sm bg-emerald-100 text-emerald-800 block";
+                feedback.textContent = "Excellente association ! (+10 pts)";
+
+                if (matchedPairsCount === MATCHING_DATA.length) {
+                    completedGames.game1 = true;
+                    updateOverallGamesProgress();
+                    feedback.textContent = "Félicitations ! Vous avez réussi le jeu d'association ! (+20 pts bonus)";
+                    addScore(20);
+                }
+            } else {
+                // Wrong match with SHAKE animation and RED visual error effect
+                btnEl.classList.add('animate-shake', 'border-rose-500', 'bg-rose-50', 'text-rose-900');
+                wordBtn.classList.add('animate-shake');
+
+                setTimeout(() => {
+                    btnEl.classList.remove('animate-shake', 'border-rose-500', 'bg-rose-50', 'text-rose-900');
+                    wordBtn.classList.remove('animate-shake', 'ring-2', 'ring-[#D85A30]', 'bg-amber-50');
+                }, 600);
+
+                feedback.className = "mt-4 p-3 rounded-xl text-center font-bold text-sm bg-rose-100 text-rose-800 block";
+                feedback.textContent = "Mauvaise association ! Regardez bien les mots et réessayez.";
+                selectedWordObj = null;
+            }
+        }
+
+        // GAME 2: FILL IN THE BLANK LOGIC (With randomized option positions)
+        function initFillGame() {
+            const container = document.getElementById('fill-game-container');
+            container.innerHTML = '';
+
+            FILL_DATA.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = "p-4 rounded-xl bg-[#F7F3EC] border border-[#8C9A8B]/30 flex flex-col md:flex-row md:items-center justify-between gap-4";
+                
+                const parts = item.text.split('____________');
+                
+                // Shuffle options randomly so answer position is not fixed
+                let shuffledOptions = [...item.rawOptions].sort(() => Math.random() - 0.5);
+                let selectOptions = shuffledOptions.map(opt => `<option value="${opt}">${opt}</option>`).join('');
+
+                card.innerHTML = `
+                    <div class="text-sm md:text-base font-medium text-[#102338] leading-relaxed flex-1">
+                        <span class="font-bold text-[#1B3A5C] mr-2">${idx + 1}.</span>
+                        ${parts[0]}
+                        <select id="fill-select-${item.id}" class="inline-block mx-1 my-1 px-3 py-1.5 bg-white border border-gray-300 rounded-lg text-sm font-bold text-[#D85A30] focus:ring-2 focus:ring-[#D85A30] focus:outline-none">
+                            <option value="">-- choisir --</option>
+                            ${selectOptions}
+                        </select>
+                        ${parts[1]}
+                    </div>
+                    <div id="fill-status-${item.id}" class="text-xs font-bold px-3 py-1.5 rounded-lg hidden whitespace-nowrap"></div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function checkFillGame() {
+            let allCorrect = true;
+
+            FILL_DATA.forEach(item => {
+                const select = document.getElementById(`fill-select-${item.id}`);
+                const status = document.getElementById(`fill-status-${item.id}`);
+                
+                if (select.value === item.answer) {
+                    status.className = "text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300 block";
+                    status.textContent = "Correct !";
+                    select.disabled = true;
+                } else {
+                    status.className = "text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-100 text-rose-800 border border-rose-300 block";
+                    status.textContent = "Incorrect";
+                    allCorrect = false;
+                }
+            });
+
+            if (allCorrect && !completedGames.game2) {
+                completedGames.game2 = true;
+                addScore(50);
+                updateOverallGamesProgress();
+            }
+        }
+
+        // GAME 3: TRUE / FALSE LOGIC
+        function initTFGame() {
+            const container = document.getElementById('tf-game-container');
+            container.innerHTML = '';
+
+            TF_DATA.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = "p-5 rounded-xl bg-[#F7F3EC] border border-[#8C9A8B]/30";
+
+                card.innerHTML = `
+                    <p class="font-semibold text-[#102338] mb-4 text-base">
+                        <span class="bg-[#1B3A5C] text-white text-xs px-2 py-0.5 rounded mr-2 font-bold">${idx + 1}</span>
+                        ${item.statement}
+                    </p>
+                    <div class="flex gap-3 mb-3" id="tf-buttons-${item.id}">
+                        <button onclick="checkTFAnswer(${item.id}, true, this)" class="px-5 py-2 rounded-lg bg-white border border-gray-300 hover:bg-emerald-50 hover:border-emerald-400 font-bold text-sm transition">
+                            <i class="fa-solid fa-check text-emerald-600 mr-1"></i> Vrai
+                        </button>
+                        <button onclick="checkTFAnswer(${item.id}, false, this)" class="px-5 py-2 rounded-lg bg-white border border-gray-300 hover:bg-rose-50 hover:border-rose-400 font-bold text-sm transition">
+                            <i class="fa-solid fa-xmark text-rose-600 mr-1"></i> Faux
+                        </button>
+                    </div>
+                    <div id="tf-feedback-${item.id}" class="p-3 rounded-lg text-sm hidden"></div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        let tfAnswered = 0;
+        function checkTFAnswer(itemId, userChoice, btnEl) {
+            const item = TF_DATA.find(x => x.id === itemId);
+            const feedback = document.getElementById(`tf-feedback-${itemId}`);
+            const btnContainer = document.getElementById(`tf-buttons-${itemId}`);
+
+            btnContainer.querySelectorAll('button').forEach(b => b.disabled = true);
+
+            if (userChoice === item.correct) {
+                btnEl.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+                feedback.className = "p-3 rounded-lg text-sm bg-emerald-50 text-emerald-800 border border-emerald-200 block";
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> <strong>Bonne réponse !</strong> (+10 pts)<br><span class="text-xs text-gray-600 mt-1 block">${item.explanation}</span>`;
+                addScore(10);
+            } else {
+                btnEl.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+                feedback.className = "p-3 rounded-lg text-sm bg-rose-50 text-rose-800 border border-rose-200 block";
+                feedback.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 mr-1"></i> <strong>Incorrect.</strong><br><span class="text-xs text-gray-600 mt-1 block">${item.explanation}</span>`;
+            }
+
+            tfAnswered++;
+            if (tfAnswered === TF_DATA.length && !completedGames.game3) {
+                completedGames.game3 = true;
+                updateOverallGamesProgress();
+            }
+        }
+
+        // UPDATE GAMES PROGRESS BAR
+        function updateOverallGamesProgress() {
+            let count = 0;
+            if (completedGames.game1) count++;
+            if (completedGames.game2) count++;
+            if (completedGames.game3) count++;
+
+            document.getElementById('games-progress-text').textContent = `${count} / 3 complétés`;
+            const pct = (count / 3) * 100;
+            document.getElementById('games-overall-progress').style.width = pct + '%';
+        }
+
+        // GLOSSARY & SPEECH SYNTHESIS
+        function renderGlossary() {
+            const list = document.getElementById('glossary-list');
+            list.innerHTML = '';
+
+            GLOSSARY_DATA.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "p-4 rounded-xl border border-[#8C9A8B]/30 bg-[#F7F3EC] hover:bg-white transition flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-bold text-[#1B3A5C] text-base">${item.term}</h4>
+                            <button onclick="speakWord('${item.term.replace(/'/g, "\\'")}')" class="text-[#D85A30] hover:text-[#b84824] p-1.5 rounded-lg bg-white border border-gray-200 shadow-sm transition" title="Écouter la prononciation">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </button>
+                        </div>
+                        <p class="text-xs text-gray-700 font-medium mb-2">${item.def}</p>
+                    </div>
+                    <p class="text-xs text-gray-500 italic bg-white/60 p-2 rounded-lg border border-gray-100">Ex: "${item.ex}"</p>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function speakWord(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'fr-FR';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // LEADERBOARD & LOCAL STORAGE LOGIC
+        function saveUserScore(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('player-name');
+            const name = nameInput.value.trim();
+
+            if (!name) return;
+
+            let scores = JSON.parse(localStorage.getItem('fwc_scores') || '[]');
+            scores.push({ name: name, score: globalScore, date: new Date().toLocaleDateString('fr-FR') });
+            scores.sort((a, b) => b.score - a.score);
+            scores = scores.slice(0, 5); // Keep top 5
+
+            localStorage.setItem('fwc_scores', JSON.stringify(scores));
+            nameInput.value = '';
+            loadLeaderboard();
+        }
+
+        function loadLeaderboard() {
+            const list = document.getElementById('leaderboard-list');
+            let scores = JSON.parse(localStorage.getItem('fwc_scores') || '[]');
+
+            if (scores.length === 0) {
+                list.innerHTML = `<li class="text-center text-gray-300 py-2 italic text-xs">Aucun score enregistré pour le moment. Soyez le premier !</li>`;
+                return;
+            }
+
+            list.innerHTML = scores.map((s, i) => `
+                <li class="flex items-center justify-between py-1.5 border-b border-white/10 last:border-0">
+                    <span class="flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full ${i === 0 ? 'bg-amber-400 text-slate-900' : 'bg-white/20 text-white'} text-xs font-bold flex items-center justify-center">${i + 1}</span>
+                        <span class="font-semibold text-white">${s.name}</span>
+                    </span>
+                    <span class="font-extrabold text-[#D85A30]">${s.score} pts</span>
+                </li>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
