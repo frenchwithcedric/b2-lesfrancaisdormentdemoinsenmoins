@@ -88,16 +88,19 @@
             <nav class="bg-[#102338] border-t border-[#8C9A8B]/20">
                 <div class="max-w-6xl mx-auto px-2 flex overflow-x-auto text-sm md:text-base font-semibold scrollbar-none">
                     <button onclick="switchTab('tab-video')" id="btn-tab-video" class="tab-btn tab-active px-5 py-3 text-slate-300 hover:text-white transition flex items-center gap-2 whitespace-nowrap">
-                        <i class="fa-solid fa-play-circle"></i> 1. Vidéo
+                        <i class="fa-solid fa-play-circle text-[#D85A30]"></i> 1. Vidéo
+                    </button>
+                    <button onclick="switchTab('tab-dialogue')" id="btn-tab-dialogue" class="tab-btn px-5 py-3 text-slate-300 hover:text-white transition flex items-center gap-2 whitespace-nowrap">
+                        <i class="fa-solid fa-quote-left text-sky-400"></i> 2. Dialogue
                     </button>
                     <button onclick="switchTab('tab-quiz')" id="btn-tab-quiz" class="tab-btn px-5 py-3 text-slate-300 hover:text-white transition flex items-center gap-2 whitespace-nowrap">
-                        <i class="fa-solid fa-clipboard-question"></i> 2. Compréhension
+                        <i class="fa-solid fa-clipboard-question text-emerald-400"></i> 3. Compréhension
                     </button>
                     <button onclick="switchTab('tab-games')" id="btn-tab-games" class="tab-btn px-5 py-3 text-slate-300 hover:text-white transition flex items-center gap-2 whitespace-nowrap">
-                        <i class="fa-solid fa-gamepad"></i> 3. Jeux & Vocabulaire
+                        <i class="fa-solid fa-gamepad text-amber-400"></i> 4. Jeux & Vocabulaire
                     </button>
                     <button onclick="switchTab('tab-debate')" id="btn-tab-debate" class="tab-btn px-5 py-3 text-slate-300 hover:text-white transition flex items-center gap-2 whitespace-nowrap">
-                        <i class="fa-solid fa-comments"></i> 4. Aller plus loin
+                        <i class="fa-solid fa-comments text-purple-400"></i> 5. Aller plus loin
                     </button>
                 </div>
             </nav>
@@ -146,7 +149,67 @@
                 </div>
             </section>
 
-            <!-- TAB 2: COMPREHENSION QUIZ -->
+            <!-- TAB 2: DIALOGUE TRANSCRIPTION -->
+            <section id="tab-dialogue" class="tab-content hidden">
+                <div class="bg-white rounded-2xl p-6 md:p-8 custom-shadow border border-[#8C9A8B]/20">
+                    <div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-4 border-gray-100">
+                        <div>
+                            <h2 class="text-2xl font-bold text-[#1B3A5C] flex items-center gap-2">
+                                <i class="fa-solid fa-file-lines text-sky-500"></i> Transcription du dialogue
+                            </h2>
+                            <p class="text-sm text-gray-600 mt-1">Lisez l'intégralité du dialogue pour approfondir votre compréhension et retrouver les répliques exactes.</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-800 border border-sky-200 self-start md:self-auto">
+                            <i class="fa-solid fa-podcast text-sky-600"></i> Extrait RTL Matin
+                        </span>
+                    </div>
+
+                    <!-- TRANSCRIPTION CARDS -->
+                    <div class="space-y-6">
+                        <!-- Yves Calvi -->
+                        <div class="bg-[#F7F3EC] p-5 rounded-2xl border border-[#8C9A8B]/30 relative shadow-sm">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="bg-[#1B3A5C] text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <i class="fa-solid fa-microphone"></i> Yves Calvi
+                                </span>
+                                <span class="text-xs text-gray-500 font-medium">Présentateur</span>
+                            </div>
+                            <p class="text-[#102338] text-sm md:text-base leading-relaxed">
+                                Nous allons retrouver Laurent Gerra et toute son équipe. Mais à 8h41 sur RTL, la revue de presse d'Amandine Bégot, et puis d'abord les Français qui dorment de moins en moins, Amandine.
+                            </p>
+                        </div>
+
+                        <!-- Amandine Bégot -->
+                        <div class="bg-[#F7F3EC] p-5 md:p-6 rounded-2xl border border-[#D85A30]/30 relative shadow-sm">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="bg-[#D85A30] text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                                    <i class="fa-solid fa-radio"></i> Amandine Bégot
+                                </span>
+                                <span class="text-xs text-gray-500 font-medium">Journaliste / Chroniqueuse</span>
+                            </div>
+                            <div class="text-[#102338] text-sm md:text-base leading-relaxed space-y-4">
+                                <p>
+                                    Oui, et on est passé et c'est une première, sous la barre des 7 heures en moyenne par nuit en semaine ! 6h42 précisément en 2017. Pour vous donner une idée, on était à 8h12 en 1970... Ça veut dire qu'en 50 ans, on a perdu 1h30 de sommeil, c'est considérable. C'est l'un des résultats d'une grande enquête très sérieuse de Santé publique France que relaie ce matin La matinale du Monde. La proportion des petits dormeurs, ceux qui dorment moins de six heures par nuit, s'est aussi accrue, note le journal qui relève que les femmes sont plus concernées. Un tiers des Français s'estime aujourd'hui en « dette de sommeil ». En cause : les écrans bien sûr, le bruit, la pollution, les temps de trajet qui se sont aussi allongés entre domicile et travail. Mais aussi nos rythmes de travail : près de 5 millions de Français travaillent la nuit contre 3,3 millions en 1990.
+                                </p>
+                                <p>
+                                    Alors tout cela, rappelle Le Monde, a des incidents sur notre santé. La présidente de l'Institut National de Veille Sanitaire (InVS) parle même du déficit de sommeil comme d'une « épidémie » qui aggrave la plupart des maladies chroniques. De nombreuses études, on vous en parle souvent, ont montré que dormir moins de 6 heures par nuit accentuait considérablement les risques d'obésité, de diabète, d'hypertension mais aussi de cancer.
+                                </p>
+                                <p>
+                                    Mais mais rassurez-vous, j'ai la solution ! Badam... faire « lit à part » ? Écoutez bien, Yves : le magazine Society, dans son dernier numéro En tout cas, ça peut aider quand on dort mal ! C'est ce qu'explique le magazine Society consacré au sommeil : 43 % des Français estiment que, s'ils dorment mal, c'est, entre autre, à cause de leur moitié. 58 % se plaignent des mouvements de l'autre, 50 % aux ronflements. 10 % assurent que la présence de l'être aimé leur donne trop chaud !
+                                </p>
+                                <p>
+                                    Rien d'étonnant, nous dit ce matin, Joëlle Adrien, elle est neurobioliste et directrice de l'INSERN et elle explique que, quand on dort, on fait en moyenne 50 mouvements par nuit. Forcément, si on dort à deux, on n'est pas forcément synchro : les mouvements de l'un réveillent l'autre et vice versa, c'est inévitable.
+                                </p>
+                                <p>
+                                    Alors, pour faire face, il y a la solution king size : 45 % des Français disent avoir adopté un lit plus grand (d'au moins 1m60). Et puis, il y a aussi faire chambre à part. 8 % des Français ont fait le choix de faire chambre à part, et 8 % seraient autant à y songer, contrairement à ce que vous pensez. « Ce n'est pas la mort du couple, ne plus dormir ensemble », ce n'est pas moi qui le dit, c'est le sociologue Jean-Claude Kaufmann, auteur d'un ouvrage référence sur le sujet : <em>Un lit pour deux</em>. Il faut, dit-il, mettre fin à l'idée qu'on s'aime mieux si on dort ensemble. Le sommeil, c'est quelque chose d'individuel, de personnel. Et si on ne s'accorde pas pour dormir, il vaut mieux préserver son sommeil que croire qu'on va ainsi préserver son couple. D'autant que plusieurs études le montrent : 40 % des personnes en couple estiment que le manque de sommeil a un impact négatif sur leur vie sexuelle, 39 % sur leur vie de couple tout court. Bref, bien dormir, conclut la patronne de l'INSERM, améliore la vie de couple.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: COMPREHENSION QUIZ -->
             <section id="tab-quiz" class="tab-content hidden">
                 <div class="bg-white rounded-2xl p-6 md:p-8 custom-shadow border border-[#8C9A8B]/20">
                     <div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-2 border-b pb-4 border-gray-100">
